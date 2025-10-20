@@ -50,9 +50,15 @@ Configure and test AI agent personalities:
 📁 `ai-persona-configurator/`
 
 ### 5. AI Return Assistant
-**Automated return processing tool** *(Coming Soon)*
+**Siena-style return/exchange agent with conversational AI**
 
-Streamlines return and refund workflows with AI assistance.
+Simulates an intelligent return assistant with:
+- Intent recognition and clarifying questions
+- Smart decision logic (approve/exchange/review)
+- Shopify API mock integration
+- Auto-generated return labels
+- Empathetic, conversational responses
+- End-to-end return workflow
 
 📁 `ai-return-assistant/`
 
@@ -84,6 +90,9 @@ npm run dev:cx-lens
 
 # AI Persona Configurator
 npm run dev:persona
+
+# AI Return Assistant
+npm run dev:return-assistant
 ```
 
 ### Building for Production
@@ -97,6 +106,7 @@ npm run build:script-debugger
 npm run build:support-flow
 npm run build:cx-lens
 npm run build:persona
+npm run build:return-assistant
 ```
 
 ## 📁 Project Structure
@@ -111,7 +121,7 @@ webapp-prototypes/
 ├── support-troubleshooting-flowchart/# Next.js + React + TypeScript
 ├── cx-lens/                          # Vite + React + Node CLI
 ├── ai-persona-configurator/          # Vite + React + TypeScript
-└── ai-return-assistant/              # Coming soon
+└── ai-return-assistant/              # Vite + React + TypeScript
 ```
 
 ## 🔧 Technology Stack
@@ -122,7 +132,7 @@ webapp-prototypes/
 - Lucide Icons
 
 **Framework Variations:**
-- Vite (script-debugger, cx-lens, ai-persona-configurator)
+- Vite (script-debugger, cx-lens, ai-persona-configurator, ai-return-assistant)
 - Next.js (support-troubleshooting-flowchart)
 - Node CLI (cx-lens)
 

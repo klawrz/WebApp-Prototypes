@@ -19,11 +19,13 @@
     "dev:support-flow": "npm run dev --workspace=support-troubleshooting-flowchart",
     "dev:cx-lens": "npm run web --workspace=cx-lens",
     "dev:persona": "npm run dev --workspace=ai-persona-configurator",
+    "dev:return-assistant": "npm run dev --workspace=ai-return-assistant",
     "build:all": "npm run build --workspaces --if-present",
     "build:script-debugger": "npm run build --workspace=script-debugger",
     "build:support-flow": "npm run build --workspace=support-troubleshooting-flowchart",
     "build:cx-lens": "npm run web:build --workspace=cx-lens",
     "build:persona": "npm run build --workspace=ai-persona-configurator",
+    "build:return-assistant": "npm run build --workspace=ai-return-assistant",
     "install:all": "npm install",
     "clean": "rm -rf node_modules && npm run clean --workspaces --if-present"
   },
