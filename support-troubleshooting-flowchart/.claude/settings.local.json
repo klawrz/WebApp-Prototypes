@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --eslint --turbopack)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --eslint --turbopack --force)",
+      "Bash(npm init -y)",
+      "Bash(npm install next@latest react@latest react-dom@latest typescript @types/node @types/react @types/react-dom tailwindcss postcss autoprefixer @anthropic-ai/sdk mermaid)",
+      "Bash(npm run build)",
+      "Bash(npm install @tailwindcss/postcss)",
+      "Bash(npm install)",
+      "Bash(npm run dev)",
+      "Read(//Users/adamtraversy/Studio/Programming/Siena/shopify-script-debugger/**)",
+      "Bash(cat .env.local)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

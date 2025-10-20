@@ -1,0 +1,43 @@
+{
+  "name": "webapp-prototypes",
+  "version": "1.0.0",
+  "description": "Collection of AI-powered web application prototypes",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klawrz/WebApp-Prototypes.git"
+  },
+  "workspaces": [
+    "script-debugger",
+    "support-troubleshooting-flowchart",
+    "cx-lens",
+    "ai-persona-configurator",
+    "ai-return-assistant"
+  ],
+  "scripts": {
+    "dev:script-debugger": "npm run dev --workspace=script-debugger",
+    "dev:support-flow": "npm run dev --workspace=support-troubleshooting-flowchart",
+    "dev:cx-lens": "npm run web --workspace=cx-lens",
+    "dev:persona": "npm run dev --workspace=ai-persona-configurator",
+    "build:all": "npm run build --workspaces --if-present",
+    "build:script-debugger": "npm run build --workspace=script-debugger",
+    "build:support-flow": "npm run build --workspace=support-troubleshooting-flowchart",
+    "build:cx-lens": "npm run web:build --workspace=cx-lens",
+    "build:persona": "npm run build --workspace=ai-persona-configurator",
+    "install:all": "npm install",
+    "clean": "rm -rf node_modules && npm run clean --workspaces --if-present"
+  },
+  "keywords": [
+    "ai",
+    "cx",
+    "customer-experience",
+    "siena",
+    "tools"
+  ],
+  "author": "Adam Traversy",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

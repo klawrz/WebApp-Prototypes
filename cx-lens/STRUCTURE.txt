@@ -1,0 +1,223 @@
+MERCHANT EXPERIENCE LENS - PROJECT STRUCTURE
+=============================================
+
+merchant-experience-lens/
+│
+├── 📄 START_HERE.md                    # 👈 Read this first!
+├── 📄 GETTING_STARTED.md              # Step-by-step setup guide
+├── 📄 README.md                       # Full project documentation
+├── 📄 QUICKSTART.md                   # 5-minute quick guide
+├── 📄 DEMO.md                         # Usage examples & demos
+├── 📄 ARCHITECTURE.md                 # Technical deep dive
+├── 📄 WHY_THIS_MATTERS.md            # Siena application context
+├── 📄 PROJECT_SUMMARY.md             # Executive summary
+│
+├── 📦 package.json                    # Dependencies & scripts
+├── 📦 tsconfig.json                   # TypeScript configuration
+├── 🔒 .gitignore                     # Git ignore rules
+├── 🔧 .env.example                   # Configuration template
+│
+├── 📁 src/                           # SOURCE CODE
+│   ├── 📄 index.ts                   # Public API exports
+│   ├── 📄 types.ts                   # TypeScript interfaces
+│   ├── 📄 cli.ts                     # CLI interface (Commander)
+│   │
+│   ├── 📁 analyzer/                  # ANALYSIS ENGINE
+│   │   └── 📄 merchant-analyzer.ts   # Core analyzer
+│   │       ├── launchChrome()        # Headless browser
+│   │       ├── runLighthouse()       # Lighthouse audit
+│   │       ├── analyzePerformance()  # Performance metrics
+│   │       ├── analyzeAccessibility() # A11y issues
+│   │       ├── analyzeSEO()          # SEO metrics
+│   │       ├── detectConversionBlockers() # Conversion issues
+│   │       └── detectShopifyDetails() # Shopify detection
+│   │
+│   └── 📁 formatter/                 # REPORT FORMATTING
+│       └── 📄 report-formatter.ts    # Report formatter
+│           ├── format()              # Pretty terminal output
+│           ├── formatJSON()          # JSON output
+│           ├── renderHeader()        # Report header
+│           ├── renderScoreCard()     # Grades display
+│           └── renderConversionBlockers() # Blockers section
+│
+├── 📁 examples/                      # CODE EXAMPLES
+│   └── 📄 sample-usage.ts            # Programmatic usage examples
+│       ├── basicAnalysis()           # Simple analysis
+│       ├── jsonOutput()              # JSON export
+│       ├── batchAnalysis()           # Multiple stores
+│       └── focusedAnalysis()         # Specific insights
+│
+├── 📁 dist/                          # COMPILED OUTPUT (after build)
+│   └── (JavaScript files)
+│
+└── 📁 node_modules/                  # DEPENDENCIES (after install)
+    └── (External packages)
+
+
+QUICK COMMAND REFERENCE
+=======================
+
+Setup:
+  npm install                         # Install dependencies
+  npm run build                       # Compile TypeScript
+
+Usage:
+  npm run dev demo                    # Run demo analysis
+  npm run dev analyze -- <url>        # Analyze a store
+  npm start                          # Run compiled version
+
+Options:
+  --output <file>                    # Save report to file
+  --format <type>                    # Output format (pretty|json)
+  --depth <type>                     # Analysis depth (quick|full)
+
+
+FILE PURPOSES
+=============
+
+Documentation Files:
+  START_HERE.md         → New user starting point
+  GETTING_STARTED.md    → Installation & first run
+  README.md             → Complete documentation
+  QUICKSTART.md         → Common use cases
+  DEMO.md               → Real examples & output
+  ARCHITECTURE.md       → Technical design
+  WHY_THIS_MATTERS.md   → Business context
+  PROJECT_SUMMARY.md    → Executive overview
+
+Source Files:
+  src/types.ts                    → TypeScript interfaces
+  src/index.ts                    → Public API
+  src/cli.ts                      → Command-line interface
+  src/analyzer/merchant-analyzer.ts → Core analysis logic
+  src/formatter/report-formatter.ts → Output formatting
+
+Configuration:
+  package.json          → Dependencies, scripts
+  tsconfig.json         → TypeScript settings
+  .env.example          → Config template
+  .gitignore           → Git ignore rules
+
+Examples:
+  examples/sample-usage.ts → Code examples
+
+
+KEY TECHNOLOGIES
+================
+
+Runtime:       Node.js 18+
+Language:      TypeScript 5.3+
+Auditing:      Lighthouse 11.4+
+Browser:       Puppeteer 21.6+
+CLI:           Commander 11.1+
+Output:        Chalk 5.3+, Boxen 7.1+
+Spinner:       Ora 8.0+
+
+
+ARCHITECTURE FLOW
+=================
+
+1. INPUT
+   User provides URL via CLI or API
+   ↓
+2. NORMALIZATION
+   Add https://, validate format
+   ↓
+3. LIGHTHOUSE
+   Launch Chrome, run audit, extract metrics
+   ↓
+4. ANALYSIS
+   ├── Performance (Core Web Vitals)
+   ├── Accessibility (WCAG compliance)
+   ├── SEO (meta tags, mobile)
+   ├── Conversion Blockers (UX issues)
+   └── Shopify Detection (platform-specific)
+   ↓
+5. SCORING
+   Calculate weighted overall score (A-F grade)
+   ↓
+6. RECOMMENDATIONS
+   Generate prioritized action items
+   ↓
+7. FORMATTING
+   Pretty terminal output OR JSON
+   ↓
+8. OUTPUT
+   Display, save to file, or return via API
+
+
+SCORING WEIGHTS
+===============
+
+Overall Score =
+  35% Performance        (Speed, Core Web Vitals)
+  25% Accessibility      (WCAG, usability)
+  25% SEO               (Meta tags, mobile)
+  15% Conversion        (Penalty for blockers)
+
+
+CONVERSION BLOCKER TYPES
+========================
+
+🔒 TRUST        - Security, HTTPS, credibility
+⚡ FRICTION      - UX problems, usability
+⚙️  TECHNICAL    - Speed, errors, broken features
+🎨 UX           - Design, layout, mobile
+
+
+GRADE SCALE
+===========
+
+A (90-100)  - Excellent - Above industry average
+B (80-89)   - Good - Minor improvements needed
+C (70-79)   - Fair - Significant opportunities
+D (60-69)   - Poor - Actively hurting business
+F (0-59)    - Critical - Immediate action required
+
+
+TYPICAL USAGE PATTERNS
+=======================
+
+1. Pre-Launch Audit
+   npm run dev analyze -- https://new-store.com --output audit.txt
+
+2. Competitor Analysis
+   npm run dev analyze -- https://competitor1.com
+   npm run dev analyze -- https://competitor2.com
+
+3. Post-Optimization Validation
+   npm run dev analyze -- https://store.com --format json --output before.json
+   (make changes)
+   npm run dev analyze -- https://store.com --format json --output after.json
+
+4. Client Reporting
+   npm run dev analyze -- https://client.com --output report.txt
+
+
+NEXT STEPS
+==========
+
+1. Read START_HERE.md for orientation
+2. Follow GETTING_STARTED.md to install & run
+3. Try the demo: npm run dev demo
+4. Analyze your store: npm run dev analyze -- <url>
+5. Read WHY_THIS_MATTERS.md for context
+6. Explore ARCHITECTURE.md for technical details
+
+
+BUILT FOR SIENA
+===============
+
+This project demonstrates:
+  ✓ Merchant empathy & understanding
+  ✓ Conversion-first thinking
+  ✓ Building customer-facing diagnostic tools
+  ✓ Translating technical data → business value
+  ✓ Production-ready code quality
+  ✓ Complete product thinking
+
+Same skills needed to build great CX automation at Siena.
+
+==========================================
+Ready to explore? Start with START_HERE.md
+==========================================

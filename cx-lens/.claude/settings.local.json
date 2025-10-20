@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run build)",
+      "Bash(npm run dev demo)",
+      "Read(//Users/adamtraversy/Studio/Programming/Siena/**)",
+      "Bash(npm install express cors vite @vitejs/plugin-react react react-dom lucide-react)",
+      "Bash(npm install -D tailwindcss postcss autoprefixer @types/react @types/react-dom @types/express @types/cors)",
+      "Bash(npx tailwindcss init -p)",
+      "Bash(npm run server)",
+      "Bash(npm run web)",
+      "Bash(npm install @tailwindcss/postcss)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

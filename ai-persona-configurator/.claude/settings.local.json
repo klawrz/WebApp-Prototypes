@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/adamtraversy/Studio/Programming/Siena/**)",
+      "Bash(xargs cat)",
+      "Bash(npm install)",
+      "Bash(npm run dev)",
+      "Bash(mv siena-persona-configurator ai-persona-configurator)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
